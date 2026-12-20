@@ -1,0 +1,152 @@
+{
+  "nodes": [
+    {
+      "attribution": null,
+      "authors": [
+        {
+          "affiliation": "ChronoAI Pte Ltd, Singapore",
+          "name": "Haobo Ma"
+        },
+        {
+          "affiliation": "National University of Singapore; ChronoAI Pte Ltd, Singapore",
+          "name": "Wenlin Zhang"
+        }
+      ],
+      "claim": "s1",
+      "contributor": null,
+      "identity": "collected:oeis-a092687-root-limit:1:s1",
+      "kind": "paper",
+      "label": "Theorem",
+      "lean_source": {
+        "revision": "95d1e66a364e2e6ef9939fa0834f5b240fb009af",
+        "url": "https://github.com/the-omega-institute/trureturing/blob/95d1e66a364e2e6ef9939fa0834f5b240fb009af/D5/S3/Analytic/Asymptotics/HannaA092687.lean#L153"
+      },
+      "lineage": "collected:oeis-a092687-root-limit:s1",
+      "macros": {},
+      "next_step": "Formalization work is coordinated through the shared requests.",
+      "proof_basis": null,
+      "proof_state": "preparing",
+      "receipt": null,
+      "record": "oeis-a092687-root-limit",
+      "scope": "in_scope",
+      "statement": "There is a positive, nonconstant, smooth $1$-periodic function $F$ such that\n\\begin{equation}\n b_n=n^{\\delta-1}\\left(F(\\log_4 n)+O\\left(\\frac{\\log^2 n}{n}\\right)\\right).\n\\end{equation}\nIn particular $b_n\\to0$, $a(n)^{1/n}\\to3$, and $n^{1-\\delta}b_n$\nhas no limit.",
+      "status": "preparing",
+      "target_digest": null,
+      "title": "Periodic fluctuations in Hanna’s sequence. Extending Kapre’s and CydeWeys’ proofs of Kotěšovec’s root-limit conjecture",
+      "toolchain": null,
+      "version": 1,
+      "work": "oeis-a092687-root-limit"
+    },
+    {
+      "attribution": null,
+      "authors": [
+        {
+          "affiliation": "ChronoAI Pte Ltd, Singapore",
+          "name": "Haobo Ma"
+        },
+        {
+          "affiliation": "National University of Singapore; ChronoAI Pte Ltd, Singapore",
+          "name": "Wenlin Zhang"
+        }
+      ],
+      "claim": "s2",
+      "contributor": null,
+      "identity": "collected:oeis-a092687-root-limit:1:s2",
+      "kind": "paper",
+      "label": "Corollary",
+      "lean_source": {
+        "revision": "95d1e66a364e2e6ef9939fa0834f5b240fb009af",
+        "url": "https://github.com/the-omega-institute/trureturing/blob/95d1e66a364e2e6ef9939fa0834f5b240fb009af/D5/S3/Analytic/Asymptotics/HannaA092687.lean#L153"
+      },
+      "lineage": "collected:oeis-a092687-root-limit:s2",
+      "macros": {},
+      "next_step": "Formalization work is coordinated through the shared requests.",
+      "proof_basis": null,
+      "proof_state": "preparing",
+      "receipt": null,
+      "record": "oeis-a092687-root-limit",
+      "scope": "in_scope",
+      "statement": "For $n\\ge1$ and $\\beta=\\log_2(4/3)$,\n$(2/3)n^{-\\beta}\\le b_n\\le1$.",
+      "status": "preparing",
+      "target_digest": null,
+      "title": "Periodic fluctuations in Hanna’s sequence. Extending Kapre’s and CydeWeys’ proofs of Kotěšovec’s root-limit conjecture",
+      "toolchain": null,
+      "version": 1,
+      "work": "oeis-a092687-root-limit"
+    },
+    {
+      "attribution": null,
+      "authors": [
+        {
+          "affiliation": "ChronoAI Pte Ltd, Singapore",
+          "name": "Haobo Ma"
+        },
+        {
+          "affiliation": "National University of Singapore; ChronoAI Pte Ltd, Singapore",
+          "name": "Wenlin Zhang"
+        }
+      ],
+      "claim": "s3",
+      "contributor": null,
+      "identity": "collected:oeis-a092687-root-limit:1:s3",
+      "kind": "paper",
+      "label": "Corollary",
+      "lean_source": {
+        "revision": "95d1e66a364e2e6ef9939fa0834f5b240fb009af",
+        "url": "https://github.com/the-omega-institute/trureturing/blob/95d1e66a364e2e6ef9939fa0834f5b240fb009af/D5/S3/Analytic/Asymptotics/HannaA092687.lean#L153"
+      },
+      "lineage": "collected:oeis-a092687-root-limit:s3",
+      "macros": {},
+      "next_step": "Formalization work is coordinated through the shared requests.",
+      "proof_basis": null,
+      "proof_state": "preparing",
+      "receipt": null,
+      "record": "oeis-a092687-root-limit",
+      "scope": "in_scope",
+      "statement": "For $q=2$, the endpoints are $a(n)$ and the row sums (A092688) satisfy\n\\[\n \\frac{R_n}{3^n}=n^\\delta(G(\\log_4 n)+o(1)),\\qquad\n G(u)=\\frac23\\int_0^1 v^{\\delta-1}F(u+\\log_4 v)\\,dv .\n\\]\nHere $G$ is positive, nonconstant and $1$-periodic. Thus $R_n^{1/n}\\to3$,\n$R_n/3^n\\to\\infty$ and $R_n/(n3^n)\\to0$. For $q=1$ the endpoints\n(A092684) and row sums (A092685) both have root limit $2$.",
+      "status": "preparing",
+      "target_digest": null,
+      "title": "Periodic fluctuations in Hanna’s sequence. Extending Kapre’s and CydeWeys’ proofs of Kotěšovec’s root-limit conjecture",
+      "toolchain": null,
+      "version": 1,
+      "work": "oeis-a092687-root-limit"
+    },
+    {
+      "attribution": null,
+      "authors": [
+        {
+          "affiliation": "ChronoAI Pte Ltd, Singapore",
+          "name": "Haobo Ma"
+        },
+        {
+          "affiliation": "National University of Singapore; ChronoAI Pte Ltd, Singapore",
+          "name": "Wenlin Zhang"
+        }
+      ],
+      "claim": "s4",
+      "contributor": null,
+      "identity": "collected:oeis-a092687-root-limit:1:s4",
+      "kind": "paper",
+      "label": "Corollary",
+      "lean_source": {
+        "revision": "95d1e66a364e2e6ef9939fa0834f5b240fb009af",
+        "url": "https://github.com/the-omega-institute/trureturing/blob/95d1e66a364e2e6ef9939fa0834f5b240fb009af/D5/S3/Analytic/Asymptotics/HannaA092687.lean#L153"
+      },
+      "lineage": "collected:oeis-a092687-root-limit:s4",
+      "macros": {},
+      "next_step": "Formalization work is coordinated through the shared requests.",
+      "proof_basis": null,
+      "proof_state": "preparing",
+      "receipt": null,
+      "record": "oeis-a092687-root-limit",
+      "scope": "in_scope",
+      "statement": "In A092689 \\cite{modified}, where the last convolved entry is halved,\nthe endpoints $c_n$ are central trinomial coefficients. The row sums\n$S_n$ of A092690 satisfy Kot\\v{e}\\v{s}ovec's formula\n$S_n\\sim 3^n\\sqrt{n/(3\\pi)}$ \\cite[9 February 2026]{modifiedsums}.",
+      "status": "preparing",
+      "target_digest": null,
+      "title": "Periodic fluctuations in Hanna’s sequence. Extending Kapre’s and CydeWeys’ proofs of Kotěšovec’s root-limit conjecture",
+      "toolchain": null,
+      "version": 1,
+      "work": "oeis-a092687-root-limit"
+    }
+  ]
+}

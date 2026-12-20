@@ -1,0 +1,319 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,array}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\usepackage{xurl}
+\hypersetup{pdftitle={Periodic fluctuations in Hanna's sequence and Kotesovec's root-limit conjecture},
+  pdfauthor={Haobo Ma; Wenlin Zhang},pdfsubject={OEIS A092687; CC BY 4.0}}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\title{Periodic fluctuations in Hanna's sequence\\
+\large Extending Kapre's and CydeWeys' proofs of Kot\v{e}\v{s}ovec's root-limit conjecture}
+\author{Haobo Ma\\\small ChronoAI Pte Ltd, Singapore
+\and Wenlin Zhang\\\small National University of Singapore; ChronoAI Pte Ltd, Singapore}
+\date{19 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We extend the proofs by Kapre and CydeWeys (29 November 2026)
+\cite{kapre,cyde} of Kot\v{e}\v{s}ovec's conjecture that $a(n)^{1/n}\to3$
+(OEIS A092687, comment of 29 June 2015, revision 11, retained in
+revision 18 \cite{endpoint}). After division by $3^n n^{\log_4 3-1}$,
+the sequence approaches a positive nonconstant periodic function of
+$\log_4 n$. We express this function as a Gaussian integral against a
+measure obtained from binary expansions with digits $0,1,2$. The row
+sums have a related periodic factor.
+\end{abstract}
+
+\section{The endpoint and its scale}
+Hanna's sequence $a(n)$ begins $1,2,6,16,46$. It gives both ends of
+each row of A092686 \cite{triangle}. We determine the factor that
+remains after removing the exponential and power growth. Put
+$A(x)=\sum_{n\ge0}a(n)x^n$. Hanna's formula \cite[10 July 2006]{endpoint} is
+\begin{equation}\label{rec}
+ a(0)=1,\qquad a(n)=\sum_{0\le k\le n/2}\binom{n-k}{k}2^{n-2k}a(k)
+ \quad(n\ge1).
+\end{equation}
+Write $b_n=a(n)/3^n$, $d=\log_2 3$ and $\delta=d/2$.
+\begin{theorem}\label{main}
+There is a positive, nonconstant, smooth $1$-periodic function $F$ such that
+\begin{equation}\label{as}
+ b_n=n^{\delta-1}\left(F(\log_4 n)+O\left(\frac{\log^2 n}{n}\right)\right).
+\end{equation}
+In particular $b_n\to0$, $a(n)^{1/n}\to3$, and $n^{1-\delta}b_n$
+has no limit.
+\end{theorem}
+
+Kapre and CydeWeys bounded $b_n$ between $1/(n+1)$ and $1$
+\cite{kapre,cyde}. Later proofs appear in \cite{later,short}.
+The exponent in \eqref{as} can also be recovered from earlier work
+of Coulembier, Etingof, Ostrik and Tubbenhauer
+\cite[\S2BV, pp.~13--15]{ceot}. Indeed, summing \eqref{rec} by columns
+using $\sum_{j\ge0}\binom{j+k}{k}u^j=(1-u)^{-k-1}$ gives
+\begin{equation}\label{fe}
+ A(x)=(1-2x)^{-1} A(x^2/(1-2x)).
+\end{equation}
+Their series $L(z)=\sum_{j\ge0}\ell_j z^{-j-1}$ for composition lengths
+in characteristic two has $\ell_0=1$ and $L(z)=(1+z)L(z^2-2)$.
+Thus $L(1/x-1)/x$ satisfies \eqref{fe} with constant term one, so equals
+$A(x)$ by uniqueness in \eqref{rec}. Consequently
+$a(n)=\sum_j\binom nj\ell_j$.
+
+For clarity, expansion in $z^{-1}$ pairs $\ell_{2k+1}=\ell_{2k}$
+as on p.~15 of \cite{ceot}. The singular estimate on p.~14 gives
+$\sum_k(\ell_{2k}/4^k)u^k\asymp(1-u)^{-\delta}$ as $u\uparrow1$
+by setting $u=4/z^2$. The coefficients decrease by Lemma~2B.8,
+so Lemma~6A.1(b) there (p.~28, $r=1$) gives
+$\ell_j/2^j\asymp(j+1)^{\delta-1}$. For $J$ binomial with parameters
+$n,2/3$, we have $b_n=\mathbb E(\ell_J/2^J)$. Since
+$\Pr(J<n/3)=O(1/n)$ by Chebyshev's inequality, $b_n\asymp n^{\delta-1}$.
+Their discussion also anticipates periodic behavior for even lengths.
+We give a direct coefficient argument for \eqref{as}, including an
+error estimate and a test for nonconstancy.
+
+\section{Binary digits and a random walk}
+Put $P(z)=1+z+z^2$ and $x=z/P(z)$. Then $x^2/(1-2x)=z^2/P(z^2)$.
+Iteration of \eqref{fe} in formal series gives the product of
+\cite[p.~14]{ceot},
+\[
+ xA(x)=zH(z),\qquad H(z)=\prod_{i\ge0}P(z^{2^i})=\sum_{l\ge0}h_l z^l.
+\]
+Indeed $xA(x)/z$ satisfies $H(z)=P(z)H(z^2)$ with constant term one.
+Here $h_l$ counts representations of $l$ by binary place values with
+digits $0,1,2$. For $N=n+1$ let $p_N(m)$ be the probability that $N$
+independent uniform steps in $\{-1,0,1\}$ sum to $m$. Then
+\begin{equation}\label{walk}
+ b_{N-1}=\frac3N\sum_{m\ge1} m h_{m-1} p_N(m).
+\end{equation}
+In fact $N[x^N]z^m=m[z^{N-m}]P(z)^N$ by taking the residue of
+$x^{-N}\,d(z^m)$ in the two variables. The latter coefficient is
+$3^Np_N(m)$ by symmetry.
+
+Let $X=\sum_{i\ge1}D_i2^{-i}$ for independent uniform digits
+$D_i\in\{0,1,2\}$. Write $\mathcal L$ for probability law and define
+\[
+ \mu=\sum_{l\ge0}h_l\mathcal L(l+X),\qquad
+ g(u)=\frac{\sqrt3}{2\sqrt\pi}u e^{-3u^2/4},\qquad
+ F(\log_4 t)=3t^{-\delta}\int_0^\infty g(x/\sqrt t)\,d\mu(x)
+ \quad(t>0).
+\]
+Since $2X$ has the law of $D_1+X'$ with $X'$ an independent copy,
+$H(z)=P(z)H(z^2)$ gives $\mu(2B)=3\mu(B)$ for Borel sets $B$.
+Hence $\mu([0,r])=O(r^d)$ by scaling from $1\le r\le2$.
+The integral is positive, smooth in $t$ by Gaussian decay on compact
+$t$-intervals in $(0,\infty)$, and unchanged after normalization when
+$t$ is replaced by $4t$. This proves periodicity.
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Write $\phi(u)=\sqrt{3/(4\pi)}e^{-3u^2/4}$. Uniformly in integer $m$,
+\[
+ \sqrt N p_N(m)=\phi(m/\sqrt N)+O(N^{-1}).
+\]
+Indeed Fourier inversion uses $\psi(v)=(1+2\cos v)/3$ on $[-\pi,\pi]$.
+Outside a small fixed neighborhood of zero $|\psi|$ is bounded by
+a constant below one. Inside, $\log\psi(v)=-v^2/3+O(v^4)$, so
+$|\psi(v)^N-e^{-Nv^2/3}|\le CNv^4 e^{-cNv^2}$ for constants $C,c>0$.
+Integration gives $O(N^{-3/2})$ before scaling, and the Gaussian integral
+over the real line gives $N^{-1/2}\phi(m/\sqrt N)$.
+
+For $M=\sqrt{20N\log N}$, the sum of $h_{m-1}$ up to $M$ is
+$O(M^d)$ since each associated translate of $X$ lies in $[0,M+1]$.
+Thus replacing $mp_N(m)$ by $g(m/\sqrt N)$ up to $M$ in
+\eqref{walk} costs $O(N^{\delta-1}\log^{(d+1)/2} N)$
+in the sum before the factor $3/N$. The tails cost less. Indeed
+$p_N(m)\le e^{-m^2/(2N)}$ by applying Markov's inequality to the
+exponential with parameter $m/N$ and using
+$(1+2\cosh v)/3\le e^{v^2/2}$. On $2^j M<m\le2^{j+1}M$ the two tails
+are together $O((2^j M)^{d+1}N^{-10\cdot4^j})$, summable over $j\ge0$.
+
+Finally, $\mathbb E X=1$ and $|X-1|\le1$. Taylor's formula replaces
+$g(m/\sqrt N)$ by $\mathbb E g((m-1+X)/\sqrt N)$ with error at most
+$CN^{-1}e^{-cm^2/N}$, since the linear term averages to zero and
+$g''$ has Gaussian decay. Summing with the weights costs $O(N^{\delta-1})$
+by the same mass bound on intervals of length $\sqrt N$. We obtain
+\[
+ b_{N-1}=N^{\delta-1}F(\log_4 N)+O(N^{\delta-2}\log^2 N).
+\]
+Boundedness of $F,F'$ allows replacement of $N$ by $n=N-1$.
+
+If $F$ were constant, setting $s=3/(4t)$ would give
+$\int x e^{-s x^2}\,d\mu(x)=C s^{-\delta-1/2}$ for every $s>0$.
+The same transform comes from a suitable multiple of $x^{d-1}\,dx$
+by substitution. These measures agree away from zero. Indeed, after
+weighting by $xe^{-x^2}$ and mapping $x$ to $e^{-x^2}$ the two finite
+measures on $[0,1]$ agree on all monomials and hence on all continuous
+functions by polynomial approximation.
+
+The law of $X$ has no atoms. A largest atom of mass $p>0$ at $u$ would
+force atoms of mass $p$ at $2u,2u-1,2u-2$ by the digit equation.
+Support in $[0,2]$ forces $u=1$, yet $0$ has probability zero.
+By symmetry about $1$ and $(h_0,h_1,h_2)=(1,1,2)$,
+\[
+ \mu([0,1])=\tfrac12,\qquad \mu([0,3])=1+1+2/2=3.
+\]
+Their ratio would require $3^d=6$, whereas $d<8/5$ and $3^8<6^5$.
+Thus $F$ varies. Taking $n=\lfloor4^{j+u}\rfloor$ for fixed real $u$
+recovers every value $F(u)$ as a subsequential limit. Positivity and
+compactness bound $F$ away from zero, giving both asserted limits.
+\end{proof}
+
+\section{Bounds and row sums}
+\begin{corollary}
+For $n\ge1$ and $\beta=\log_2(4/3)$,
+$(2/3)n^{-\beta}\le b_n\le1$.
+\end{corollary}
+\begin{proof}
+The weights in \eqref{rec} after normalization are
+$\binom{n-k}{k}2^{n-2k}3^{k-n}$. Their sum is
+$s_n=(3+(-1/3)^n)/4$ as in \cite{cyde}, since the unnormalized
+sums with $a(k)$ replaced by $3^k$ have generating function
+$(1-2x-3x^2)^{-1}$. Thus $s_n\le1$ gives the upper bound by induction.
+Start the lower induction at $b_1=2/3$. For $n\ge2$ put $m=\lfloor n/2\rfloor$.
+All earlier terms used are at least $(2/3)m^{-\beta}$, including $b_0=1$.
+For even $n$, $s_n\ge 3/4=(m/n)^\beta$. For odd $n$ use
+$(1-1/n)^\beta\le1-\beta/n\le1-3^{-n-1}$ since $\beta>1/3$.
+Again $s_n\ge(m/n)^\beta$, as required.
+\end{proof}
+
+For a polynomial $Q(y)$ encoding a row in increasing powers of $y$,
+convolution by $(1,q)$ means multiplication by $1+qy$.
+Hanna requires the concatenation of the convolved rows to reproduce
+the original concatenation \cite{triangle,unit}. Write $Q_n$ for row
+$n$ of length $n+1$, $Q_0=1$, $e_n=Q_n(0)$ and $R_n=Q_n(1)$.
+\begin{corollary}\label{rows}
+For $q=2$, the endpoints are $a(n)$ and the row sums (A092688) satisfy
+\[
+ \frac{R_n}{3^n}=n^\delta(G(\log_4 n)+o(1)),\qquad
+ G(u)=\frac23\int_0^1 v^{\delta-1}F(u+\log_4 v)\,dv .
+\]
+Here $G$ is positive, nonconstant and $1$-periodic. Thus $R_n^{1/n}\to3$,
+$R_n/3^n\to\infty$ and $R_n/(n3^n)\to0$. For $q=1$ the endpoints
+(A092684) and row sums (A092685) both have root limit $2$.
+\end{corollary}
+\begin{proof}
+Convolved row $n-1$ starts at the last position of original row $n-1$,
+since the previous convolutions added $n-1$ terms. Thus the last
+entry equals the first, and
+$yQ_n=(1+qy)Q_{n-1}-e_{n-1}+y^{n+1}e_n$ for $n\ge1$.
+With $E(x)=\sum e_n x^n$ this gives Hanna's identities
+\[
+ (x(1+qy)-y)\sum Q_n(y)x^n=xE(x)-yE(xy),
+\]
+\[
+ E(x)=\frac{E(x^2/(1-qx))}{1-qx},\quad
+ \sum R_nx^n=\frac{(1-x)E(x)}{1-(q+1)x}.
+\]
+The last two follow by setting $y=x/(1-qx)$ and $y=1$ respectively.
+For $q=2$ this proves the identification and gives
+$R_n/3^n=b_n+(2/3)\sum_{k<n}b_k$ \cite{sums}.
+Divide by $n^\delta$ and use \eqref{as}. On $k/n\ge\epsilon$ the Riemann
+sums converge uniformly in phase by periodicity and continuity, and
+the omitted terms contribute $O(\epsilon^\delta)+o(1)$ by $b_k=O(k^{\delta-1})$.
+This proves the formula. Differentiating
+$t^\delta G(\log_4 t)=(2/3)\int_0^t v^{\delta-1}F(\log_4 v)\,dv$
+shows that constant $G$ would force constant $F$.
+
+For $q=1$, coefficient extraction gives the fixed vector of
+$M_{nk}=\binom{n-k}k$ (zero for $2k>n$). Each positive index at
+least halves under iteration, so row $n$ of $M^j$ eventually has only
+column zero, of value $e_n$ since $M^je=e$. The normalized weight
+sum is now $(2+(-1/2)^n)/3\in[1/2,1]$ by factoring $1-x-2x^2$.
+Hence $2^{-\lceil\log_2 n\rceil-1}\le e_n/2^n\le1$ for $n\ge1$
+by induction from $e_1=1$. The bounds $e_n\le R_n\le2^n(1+n/2)$
+from the row formula finish the proof.
+\end{proof}
+
+The same argument proves Hanna's polynomial formula in \cite{triangle}.
+For a polynomial $B$ of degree $r\ge1$ with $B(0)=1$, use rows of
+length $rn+1$. The shift is now $r(n-1)$, again the last position
+of row $n-1$. Replacing $1+qy$ by $B(y)$ and $y^{n+1}$ by $y^{rn+1}$
+in the row equation gives
+$(xB(y)-y)\sum Q_n(y)x^n=xE(x)-yE(xy^r)$.
+Setting $y=U(x)$, the unique series with zero constant term solving
+$U=xB(U)$ by coefficient recursion, gives $xE(x)=U E(xU^r)$.
+
+\begin{corollary}
+In A092689 \cite{modified}, where the last convolved entry is halved,
+the endpoints $c_n$ are central trinomial coefficients. The row sums
+$S_n$ of A092690 satisfy Kot\v{e}\v{s}ovec's formula
+$S_n\sim 3^n\sqrt{n/(3\pi)}$ \cite[9 February 2026]{modifiedsums}.
+\end{corollary}
+\begin{proof}
+The halving subtracts $y^n c_{n-1}$ in the equation for $yQ_n$ at
+$q=2$. Thus the right side of the bivariate identity becomes
+$xC(x)-y(1-x)C(xy)$ for $C(x)=\sum c_nx^n$.
+The same two substitutions give
+\[
+ C(x)=\frac{1-x}{1-2x}C\left(\frac{x^2}{1-2x}\right),\qquad
+ \sum S_nx^n=\frac{1-2x}{1-3x}C(x).
+\]
+The first equation with $C(0)=1$ uniquely gives
+$C(x)=((1+x)(1-3x))^{-1/2}$ by substitution. This is the constant
+term in $z$ of $(1-x(1+z+z^{-1}))^{-1}$ by the central binomial
+expansion, so $c_n=3^np_n(0)$. The Gaussian estimate above yields
+$c_n/3^n\sim\sqrt{3/(4\pi n)}$. Now
+$S_n/3^n=c_n/3^n+\tfrac13\sum_{k<n}c_k/3^k$, giving the result.
+
+For Luschny's exponential generating function \cite{modifiedsums},
+logarithmic differentiation of $C$ gives
+$\sum S_nx^n=C+\tfrac x2(C'+(xC)')$. Thus
+$S_n=c_n+n(c_n+c_{n-1})/2$ for $n\ge1$. Put $D=1+z+z^{-1}$.
+Since $c_n=c_{n-1}+2[z]D^{n-1}$, summing with weights $u^n/n!$ gives
+$((1+u)[z^0]+u[z])e^{uD}=e^u((1+u)I_0(2u)+uI_1(2u))$,
+where $I_j(2u)=\sum_{k\ge0}u^{2k+j}/(k!(k+j)!)$.
+\end{proof}
+
+\paragraph{Scope of verification.}
+For \eqref{rec}, the Lean declaration
+\href{https://github.com/the-omega-institute/trureturing/blob/95d1e66a364e2e6ef9939fa0834f5b240fb009af/D5/S3/Analytic/Asymptotics/HannaA092687.lean\#L153}{\texttt{HannaA092687.result}}
+proves the real root limit $3$. The periodic asymptotics, explicit
+lower bound and triangle results have written proofs. Exact integer
+calculations compare \eqref{walk} and the triangle with the published
+table \cite{endpoint} through index $850$.
+
+\begingroup\small
+\begin{thebibliography}{10}
+\setlength{\itemsep}{2pt}
+\setlength{\parskip}{0pt}
+\bibitem{endpoint} P. D. Hanna, \href{https://oeis.org/A092687}{OEIS A092687},
+revision 18 (3 November 2019). V. Kot\v{e}\v{s}ovec,
+\href{https://oeis.org/history/view?seq=A092687\&v=11}{conjecture in revision 11}
+(29 June 2015).
+\bibitem{triangle} P. D. Hanna, \href{https://oeis.org/A092686}{OEIS A092686},
+triangle for $(1,2)$, revision 18.
+\bibitem{sums} P. D. Hanna, \href{https://oeis.org/A092688}{OEIS A092688},
+row sums, revision 7.
+\bibitem{unit} P. D. Hanna, OEIS
+\href{https://oeis.org/A092683}{A092683},
+\href{https://oeis.org/A092684}{A092684} and
+\href{https://oeis.org/A092685}{A092685}, triangle for $(1,1)$,
+endpoints and row sums.
+\bibitem{modified} P. D. Hanna, \href{https://oeis.org/A092689}{OEIS A092689},
+triangle with halved final coefficient, revision 7.
+\bibitem{modifiedsums} P. D. Hanna, \href{https://oeis.org/A092690}{OEIS A092690},
+row sums, formulas of P. Luschny and V. Kot\v{e}\v{s}ovec.
+\bibitem{ceot} K. Coulembier, P. Etingof, V. Ostrik and D. Tubbenhauer,
+\emph{Fractal behavior of tensor powers of the two dimensional space in prime
+characteristic}, \href{https://arxiv.org/pdf/2405.16786v2}{arXiv:2405.16786v2} (2024).
+\bibitem{kapre} S. Kapre, \href{https://github.com/lefttosolve2/open-math-agents/blob/d47af9bdf6b3014a3b16bc60a4a29559d475228d/proofs/oeis-a092687.lean\#L172}{A092687, Lean proof of the root limit}, 29 November 2026.
+\bibitem{cyde} CydeWeys, \href{https://github.com/lefttosolve2/open-math-agents/blob/20fe649d89f45413fef53a4f64bcae12d29ae92b/proofs/oeis-a092687.lean\#L181}{A092687, Lean proof of the root limit}, 29 November 2026.
+\bibitem{later} para1lel, \href{https://github.com/lefttosolve2/open-math-agents/blob/a683548f22c877a4b981a18ab4258f0070307c40/proofs/oeis-a092687.lean\#L97}{A092687, Lean proof of the root limit}, 7 December 2026.
+\bibitem{short} 1-13rm0d, \href{https://github.com/lefttosolve2/open-math-agents/blob/6e8f3b4c3ea2ffdebfaf8c99b3f2b75be92dbc91/proofs/oeis-a092687.lean\#L120}{A092687, Lean proof of the root limit}, 7 December 2026.
+\end{thebibliography}
+\endgroup
+\smallskip
+\noindent\small Copyright \copyright\ 2026 Haobo Ma and Wenlin Zhang.
+Licensed under \href{https://creativecommons.org/licenses/by/4.0/}{Creative
+Commons Attribution 4.0 International (CC BY 4.0)}.
+\end{document}

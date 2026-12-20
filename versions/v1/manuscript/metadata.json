@@ -1,0 +1,23 @@
+{
+  "id": "oeis-a092687-root-limit",
+  "revision": 1,
+  "problem_ids": [
+    "oeis-a092687-root-limit"
+  ],
+  "topic": "Periodic asymptotics for OEIS A092687 and A092688",
+  "title": "Periodic fluctuations in Hanna’s sequence. Extending Kapre’s and CydeWeys’ proofs of Kotěšovec’s root-limit conjecture",
+  "creators": [
+    {
+      "name": "Haobo Ma",
+      "affiliation": "ChronoAI Pte Ltd, Singapore"
+    },
+    {
+      "name": "Wenlin Zhang",
+      "affiliation": "National University of Singapore; ChronoAI Pte Ltd, Singapore"
+    }
+  ],
+  "abstract": "We extend the proofs by Kapre and CydeWeys (29 November 2026) of Kotěšovec’s conjecture that a(n)^(1/n) tends to 3 (OEIS A092687, comment of 29 June 2015, revision 11, retained in revision 18). After division by 3^n n^(log_4(3)-1), the sequence approaches a positive nonconstant periodic function of log_4 n. We express this function as a Gaussian integral against a measure obtained from binary expansions with digits 0, 1, 2. The row sums have a related periodic factor.",
+  "summary": "HannaA092687.result proves the real root limit in Lean. Written proofs establish the periodic factors, the endpoint error bound and the related triangle identities. Exact integer checks compare the endpoint formulas through n = 850.",
+  "license": "cc-by-4.0",
+  "evidence_url": "https://github.com/the-omega-institute/trureturing/blob/95d1e66a364e2e6ef9939fa0834f5b240fb009af/D5/S3/Analytic/Asymptotics/HannaA092687.lean#L153"
+}
