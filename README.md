@@ -5,13 +5,15 @@
 We extend the proofs by Kapre and CydeWeys (29 November 2026) of Kotěšovec’s conjecture that a(n)^(1/n) tends to 3 (OEIS A092687, comment of 29 June 2015, revision 11, retained in revision 18). After division by 3^n n^(log_4(3)-1), the sequence approaches a positive nonconstant periodic function of log_4 n. We express this function as a Gaussian integral against a measure obtained from binary expansions with digits 0, 1, 2. The row sums have a related periodic factor.
 
 - PDF: [frozen public file](paper.pdf)
+- DOI: [https://doi.org/10.5281/zenodo.25445171](https://doi.org/10.5281/zenodo.25445171)
+- Concept DOI: [https://doi.org/10.5281/zenodo.25445170](https://doi.org/10.5281/zenodo.25445170)
 - License: CC-BY-4.0
 - Version: 1
 - Mathesis record: [oeis-a092687-root-limit](https://mathesis-omega-research.apps.chrono-ai.fun/papers/oeis-a092687-root-limit?version=1)
 
 ## How to cite
 
-Haobo Ma, Wenlin Zhang (2026). Periodic fluctuations in Hanna’s sequence. Extending Kapre’s and CydeWeys’ proofs of Kotěšovec’s root-limit conjecture. Mathesis, version 1. https://mathesis-omega-research.apps.chrono-ai.fun/papers/oeis-a092687-root-limit?version=1
+Haobo Ma, Wenlin Zhang (2026). Periodic fluctuations in Hanna’s sequence. Extending Kapre’s and CydeWeys’ proofs of Kotěšovec’s root-limit conjecture. Mathesis, version 1. https://doi.org/10.5281/zenodo.25445171
 
 ## Statement progress
 
